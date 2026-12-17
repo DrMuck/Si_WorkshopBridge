@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Si_WorkshopBridge</AssemblyName>
+    <RootNamespace>Si_WorkshopBridge</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <MSBuildWarningsAsMessages>MSB3270;MSB3277</MSBuildWarningsAsMessages>
+    <!-- Server mod (Mono, dedicated server). Only the Silica 1.0.29 public branch is supported: every patched / reflected
+         member was checked in the 1.0.29 decompile (C:\tmp\silica_decompile_1029).
+         Game DLLs: Projects\_silica_refs\versions\<SilicaVersion>\server_Managed (SilicaCore, UniTask, UnityEngine.CoreModule).
+         MelonLoader / Harmony / Newtonsoft: Projects\_silica_refs\test\ (same set Si_DoomerAI uses).
+         Output: bin\Release\Si_WorkshopBridge.dll. No deploy step. -->
+    <SilicaVersion Condition="'$(SilicaVersion)' == ''">1.0.29</SilicaVersion>
+    <SilicaBranch Condition="'$(SilicaBranch)' == ''">test</SilicaBranch>
+    <GameRefs>..\_silica_refs\versions\$(SilicaVersion)\server_Managed\</GameRefs>
+    <LoaderRefs>..\_silica_refs\$(SilicaBranch)\</LoaderRefs>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameRefs)SilicaCore.dll"><Private>False</Private></Reference>
+    <Reference Include="$(GameRefs)UniTask.dll"><Private>False</Private></Reference>
+    <Reference Include="$(GameRefs)UnityEngine.CoreModule.dll"><Private>False</Private></Reference>
+    <Reference Include="$(LoaderRefs)MelonLoader.dll"><Private>False</Private></Reference>
+    <Reference Include="$(LoaderRefs)0Harmony.dll"><Private>False</Private></Reference>
+    <Reference Include="$(LoaderRefs)Newtonsoft.Json.dll"><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>
